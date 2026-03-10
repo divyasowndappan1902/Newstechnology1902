@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | STACKLY - Futuristic News</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a3a 0%, #050510 100%);
+            overflow: hidden;
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .signin-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .signin-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: cardFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signin-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .signin-logo .logo {
+            font-size: 2.5rem;
+            text-decoration: none;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .signin-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .signin-header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .signin-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 20px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .forgot-pass {
+            text-align: right;
+            margin-top: -15px;
+            margin-bottom: 25px;
+        }
+
+        .forgot-pass a {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            opacity: 0.8;
+            text-decoration: none;
+        }
+
+        .forgot-pass a:hover {
+            opacity: 1;
+            text-shadow: var(--accent-glow);
+        }
+
+        .signin-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            justify-content: center;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: 0.4s;
+            background: var(--primary-gradient);
+            color: #000;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .signin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: 15px;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: 15px;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .signup-link {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .signup-link a {
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-left: 5px;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-shadow: var(--accent-glow);
+        }
+
+        /* Particles Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0.3;
+            filter: blur(1px);
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            from {
+                transform: translateY(110vh);
+            }
+
+            to {
+                transform: translateY(-10vh);
+            }
+        }
+
+        /* Decorative blobs */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.1), transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(50px);
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            animation: drift 20s infinite alternate;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.1), transparent 70%);
+            animation: drift 25s infinite alternate-reverse;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(50px, 100px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signin-card {
+                padding: 40px 25px;
+            }
+        }
+
+        /* Light Theme Overrides */
+        body.light-theme {
+            background: radial-gradient(circle at center, #ffffff 0%, #f1f3f5 100%);
+            color: #1a1a2e;
+        }
+
+        body.light-theme .signin-card {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        body.light-theme .signin-header h1 {
+            color: #1a1a2e;
+        }
+
+        body.light-theme .input-group label {
+            color: #6c757d;
+        }
+
+        body.light-theme .input-group input {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.08);
+            color: #1a1a2e;
+        }
+
+        body.light-theme .input-group input:focus {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-theme .divider {
+            color: #6c757d;
+        }
+
+        body.light-theme .divider::before,
+        body.light-theme .divider::after {
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-theme .social-btn {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        body.light-theme .social-btn svg {
+            fill: #1a1a2e;
+        }
+
+        body.light-theme .signin-btn {
+            color: white;
+            background: linear-gradient(135deg, #3b5bdb, #7048e8);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="particles" id="particles"></div>
+
+    <script>
+        // Theme detection
+        const lastTheme = localStorage.getItem('last_site_theme');
+        if (lastTheme === 'light') {
+            document.body.classList.add('light-theme');
+        }
+    </script>
+
+    <div class="signin-container">
+        <div class="signin-logo">
+            <a href="index.html" class="logo">STACKLY</a>
+        </div>
+
+        <div class="signin-card">
+            <div class="signin-header">
+                <h1 id="form-title">Welcome Back</h1>
+                <p id="form-subtitle">Login to your neural data bridge</p>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="signin-form" onsubmit="handleSignInSubmit(event)">
+                <div class="input-group">
+                    <label for="email">QUANTUM EMAIL</label>
+                    <input type="email" id="email" placeholder="you@nebula.net" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">ENCRYPTION KEY</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="forgot-pass">
+                    <a href="#">Forgot Protocol?</a>
+                </div>
+
+                <button type="submit" class="signin-btn" id="submit-btn">
+                    Authorize Access <span>→</span>
+                </button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" onsubmit="handleSignUpSubmit(event)" style="display: none;">
+                <div class="input-group">
+                    <label for="reg-name">OPERATOR NAME</label>
+                    <input type="text" id="reg-name" placeholder="E.g. Elena Vance" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-email">NODE EMAIL</label>
+                    <input type="email" id="reg-email" placeholder="you@nebula.net" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-password">NEW ENCRYPTION KEY</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" minlength="6" required>
+                </div>
+
+                <button type="submit" class="signin-btn" id="reg-submit-btn">
+                    Initialize Node <span>→</span>
+                </button>
+            </form>
+
+            <div class="divider">OR CONNECT VIA</div>
+
+            <div class="social-login">
+                <div class="social-btn" title="Google">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
+                    </svg>
+                </div>
+                <div class="social-btn" title="Apple">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M17.05 20.28c-.96.95-2.1 1.08-3.05.58-.96-.5-1.95-.5-2.95 0-1.05.52-2 .44-3-.6C7.2 19.33 5.4 15.3 6.9 11.4c.85-2.3 2.9-3.7 4.93-3.72 1.04-.01 2.05.3 2.76.3.7 0 2.02-.4 3.42-.25 1.55.15 2.7.75 3.4 1.8-3.2 1.9-2.7 6.1.5 7.4-.6 1.45-1.4 2.9-2.4 3.95zM15 6.1C14.7 4 16.3 2.1 18.2 2c.2 2.2-1.9 4-3.2 4.1z" />
+                    </svg>
+                </div>
+                <div class="social-btn" title="Microsoft">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zm12.6 0H12.6V0H24v11.4z" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="signup-link" id="auth-toggle-text">
+                New to the network? <a href="javascript:void(0)" onclick="toggleAuth('signup')">Create Node</a>
+            </div>
+            <div class="signup-link" id="signin-toggle-text" style="display: none;">
+                Already connected? <a href="javascript:void(0)" onclick="toggleAuth('signin')">Authorize Access</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particle generation
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 40;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            const size = Math.random() * 2 + 1;
+            const left = Math.random() * 100;
+            const delay = Math.random() * 20;
+            const duration = Math.random() * 15 + 10;
+            const opacity = Math.random() * 0.3 + 0.1;
+
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.opacity = opacity;
+
+            particlesContainer.appendChild(particle);
+        }
+
+        function toggleAuth(type) {
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+            const title = document.getElementById('form-title');
+            const subtitle = document.getElementById('form-subtitle');
+            const authToggle = document.getElementById('auth-toggle-text');
+            const signinToggle = document.getElementById('signin-toggle-text');
+
+            if (type === 'signup') {
+                signinForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                title.innerText = 'Initialize Node';
+                subtitle.innerText = 'Join the decentralized news network';
+                authToggle.style.display = 'none';
+                signinToggle.style.display = 'block';
+            } else {
+                signinForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                title.innerText = 'Welcome Back';
+                subtitle.innerText = 'Login to your neural data bridge';
+                authToggle.style.display = 'block';
+                signinToggle.style.display = 'none';
+            }
+        }
+
+        function handleSignInSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            btn.innerHTML = 'Verifying Protocols...';
+            btn.disabled = true;
+
+            const stored = JSON.parse(localStorage.getItem('stackly_user') || 'null');
+
+            setTimeout(() => {
+                if (stored && stored.email === email && stored.password === password) {
+                    localStorage.setItem('isLoggedIn', 'true');
+                    btn.innerHTML = 'Access Granted ✓';
+                    btn.style.background = '#00ff87';
+                    setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+                } else {
+                    btn.innerHTML = 'Protocol Error ❌';
+                    btn.style.background = '#ff3e3e';
+                    setTimeout(() => {
+                        btn.innerHTML = 'Authorize Access <span>→</span>';
+                        btn.style.background = '';
+                        btn.disabled = false;
+                    }, 2000);
+                }
+            }, 1500);
+        }
+
+        function handleSignUpSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('reg-submit-btn');
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+
+            btn.innerHTML = 'Initializing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                localStorage.setItem('stackly_user', JSON.stringify({ name, email, password }));
+                btn.innerHTML = 'Node Initialized ✓';
+                btn.style.background = '#00ff87';
+                setTimeout(() => { toggleAuth('signin'); }, 1500);
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

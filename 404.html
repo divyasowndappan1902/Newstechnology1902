@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Node Not Found | STACKLY</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body
+    style="display: flex; flex-direction: column; min-height: 100vh; justify-content: center; align-items: center; background: radial-gradient(circle at center, #1a1a3a 0%, #050505 100%);">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">STACKLY</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <nav class="scrolled">
+        <a href="index.html" class="logo">STACKLY</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="news.html">News</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+            <span
+                style="background: linear-gradient(135deg, #3b5bdb, #7048e8); color: white; padding: 9px 22px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; text-decoration: none; cursor: default; display: inline-block;">Sign
+                In</span>
+        </div>
+        <div class="mobile-toggle" id="mobile-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="text-align: center; max-width: 800px;">
+        <div
+            style="font-size: 8rem; font-weight: 800; color: var(--accent-color); text-shadow: var(--accent-glow); line-height: 1; margin-bottom: 20px;">
+            404</div>
+        <h1 class="section-title" style="margin-bottom: 20px;">Protocol Interrupted: Node Not Found</h1>
+        <p
+            style="color: var(--text-muted); font-size: 1.2rem; line-height: 1.8; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            The data node you are attempting to access has been de-indexed or moved to a restricted secure layer. Our
+            sensors indicate this path is currently inactive.
+        </p>
+
+        <div class="card glass" style="padding: 30px; display: inline-block; text-align: left; margin-bottom: 40px;">
+            <p style="font-family: monospace; font-size: 0.9rem; color: #00ff87;">
+                [ERROR_LOG] Path mismatch detected.<br>
+                [DIAGNOSTIC] Neural-link timeout.<br>
+                [ADVISORY] Return to central hub for re-synchronization.
+            </p>
+        </div>
+
+        <div style="display: flex; gap: 20px; justify-content: center;">
+            <a href="index.html" class="btn btn-primary" style="pointer-events: auto;">Return to Hub</a>
+            <a href="news.html" class="btn btn-outline" style="pointer-events: auto;">Explore News</a>
+        </div>
+    </div>
+
+    <footer style="position: absolute; bottom: 0; width: 100%;">
+        <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 40px 0;">&copy; 2026
+            STACKLY Online Service. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
